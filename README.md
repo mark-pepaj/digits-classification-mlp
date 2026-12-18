@@ -1,5 +1,18 @@
 # Handwritten Digits Classification using MLP in PyTorch
 
+## Quick Start
+Before I go into the details, below are instructions on how to train and test the model out yourself:
+1. Clone the repo
+2. Create and activate a python virtual environment
+- `python -m venv .venv && source .venv/bin/activate`
+- `pip install -r requirements.txt`
+3. Run `train.py`
+- `python train.py`
+4. Test the model and view the confusion matrix
+- `python test.py`
+5. You can change the hyperparemeters used for training in `train.py` such as hidden_neurons, batch_size, num_epochs, lr (learning rate), log_interval, etc.
+
+
 ## Dataset and Data Preparation
 The dataset used here is the "Optical Recognition of Handwritten Digits" dataset taken from the UC Irvine Machine Learning Repository.
 The dataset is loaded using the ucimlrepo library in python, and then split into training, validation, and testing sets (2867, 956, 1797).
@@ -36,7 +49,7 @@ Below is a screenshot taken from the training log:
 
 
 ## Results
-With a single hidden layer containing 16 neurons, the model achieves a best validation accuracy of 98.43% and a testing accuracy of 95.49%.
+With a single hidden layer containing 16 neurons, the model achieves a best validation accuracy of 98.33% and a testing accuracy of 95.38%.
 
 The graph below shows the training/validation loss and accuracy during training.
 It is clear that even with a basic model, the dataset can be learned rather quickly and with a steady curve.
