@@ -23,11 +23,16 @@ After testing various configurations for the model, the best results were achiev
 - Batch size:     32
 - Learning rate:  1e-3
 - Loss threshold: 1e-4
-- Max Epochs:     100
+- Max Epochs:     250
 
 These hyper-parameters were not chosen arbitrarily but on the considerations that the data is fairly small and shouldn't require a large model or many iterations to learn it.
 
 (note about hardware: most of training was done using a cuda enabled GPU (RTX 3060) but I also did some training on a 2012 Thinkpad X230 with no issues)
+
+Below is a screenshot taken from the training log:
+<p align="center">
+  <img src="assets/training_log.png" alt="training log" width="500">
+</p>
 
 
 ## Results
