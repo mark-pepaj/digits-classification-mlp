@@ -93,7 +93,7 @@ def main():
 
     cm = confusion_matrix(y_test, preds, labels=list(range(10)))
     print(cm)
-    print(f"Final accuracy: {(torch.argmax(model(X_test), dim=1) == y_test).float().mean():.4f} at epoch {epoch}")
+    print(f"Final accuracy: {(preds == y_test).float().mean():.4f} at epoch {epoch}")
 
 
 if __name__ == "__main__":
