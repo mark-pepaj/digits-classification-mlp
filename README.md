@@ -3,6 +3,7 @@
 ## Dataset and Data Preparation
 The dataset used here is the "Optical Recognition of Handwritten Digits" dataset taken from the UC Irvine Machine Learning Repository.
 The dataset is loaded using the ucimlrepo library in python, and then split into training, validation, and testing sets (2867, 956, 1797).
+
 Link to dataset page: https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits
 
 ## Model Configuration
@@ -21,3 +22,8 @@ Below is the confusion matrix of the model's predictions on the test set.
 <p align="center">
   <img src="assets/confusion_matrix.png" alt="confusion_matrix" width="500">
 </p>
+
+
+## Conclusions
+Handwritten digit classification is a problem from the early days of machine learning and aritificial intelligence and for that reason I think it can be a good place to start.
+This project helped me get a little more familiar with PyTorch and preparing datasets for training.
