@@ -6,7 +6,7 @@ Before I go into the details, below are instructions on how to train and test th
 2. Create and activate a python virtual environment
 - `python -m venv .venv && source .venv/bin/activate`
 - `pip install -r requirements.txt`
-3. Run `train.py`
+3. Train the model
 - `python train.py`
 4. Test the model and view the confusion matrix
 - `python test.py`
