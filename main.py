@@ -60,5 +60,6 @@ def main():
     plot_history(history,     save_path="assets/training_graph.png")
     plot_confusion_matrix(cm, save_path="assets/confusion_matrix.png")
 
+
 if __name__ == "__main__":
     main()

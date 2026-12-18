@@ -9,6 +9,15 @@ Link to dataset page: https://archive.ics.uci.edu/dataset/80/optical+recognition
 The model is a basic multi-layer perceptron written as a class called MLP which can be found in model.py.
 It takes parameters: in_features which is the number of features per sample, out_features which is the number of output neurons and in this case the number of classes, and hidden_neurons (a python list where each element corresponds to a hidden layer and the number of elements is the number of hidden layers).
 
+## Results
+With a single hidden layer containing 16 neurons, the model achieves a validation accuracy of 94.60%.
 
-![Training history](assets/training_graph.png)
-![Confusion Matrix](assets/confusion_matrix.png)
+The graph below shows the training/validation loss and accuracy during training.
+<p align="center">
+  <img src="assets/training_graph.png" alt="Training history" width="500">
+</p>
+
+Below is the confusion matrix of the model's predictions on the test set.
+<p align="center">
+  <img src="assets/confusion_matrix.png" alt="confusion_matrix" width="500">
+</p>
