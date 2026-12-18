@@ -4,6 +4,7 @@ import torch.nn.functional as F
 import torch.optim as optim
 from torch.utils.data import TensorDataset, DataLoader
 from sklearn.metrics import confusion_matrix
+import copy
 
 
 class MLP(nn.Module):
@@ -42,6 +43,9 @@ class MLP(nn.Module):
 
         if X_val is not None and y_val is not None:
             X_val, y_val = X_val.to(device), y_val.to(device)
+        best_val_acc = -1.0
+        best_epoch = None
+        best_state = None
 
         history = {"train_loss": [], "train_acc": [], "val_loss": [], "val_acc": []}
         for epoch in range(num_epochs):
@@ -57,31 +61,44 @@ class MLP(nn.Module):
                 optimizer.step()
 
                 total_loss += loss.detach() * len(xb)
-                correct = (out.argmax(dim=1) == yb).sum()
+                correct += (out.argmax(dim=1) == yb).sum()
 
-            avg_loss = (total_loss / len(train_ds)).item()
+            train_acc = (correct / len(train_ds)).item()
+            avg_loss  = (total_loss / len(train_ds)).item()
+            history["train_acc"].append(train_acc)
             history["train_loss"].append(avg_loss)
-            history["train_acc"].append((correct / len(train_ds)).item())
 
             if X_val is not None and y_val is not None:
                 with torch.no_grad():
                     val_out = self(X_val)
-                    history["val_loss"].append(F.cross_entropy(val_out, y_val).item())
-                    history["val_acc"].append((val_out.argmax(dim=1) == y_val).float().mean().item())
+
+                    val_loss = F.cross_entropy(val_out, y_val).item()
+                    val_acc = (val_out.argmax(dim=1) == y_val).float().mean().item()
+                    
+                    history["val_loss"].append(val_loss)
+                    history["val_acc"].append(val_acc)
+                    
+                if val_acc > best_val_acc:
+                    best_val_acc = val_acc
+                    best_epoch   = epoch
+                    best_state = copy.deepcopy(self.state_dict())
 
             done = avg_loss <= loss_threshold
-
             
             if epoch % log_interval == 0 or epoch == num_epochs -1 or done:
-                msg = f"Epoch {epoch}: loss = {avg_loss:.4f}"
+                msg = f"Epoch {epoch}: train_accuracy = {train_acc:.4f} | train_loss = {avg_loss:.4f}"
                 if X_val is not None and y_val is not None:
-                    msg += f" val_accuracy = {history["val_acc"][-1]:.4f}"
+                    msg += f" | val_accuracy = {val_acc:.4f}"
                 print(msg)
 
             if done:
                 break
+        
+        if best_state is not None:
+            self.load_state_dict(best_state)
+            print(f"Restored best weights: epoch {best_epoch}, val_accuracy = {best_val_acc:.4f}")
 
-        return history    
+        return history
 
 
     @torch.no_grad()
@@ -96,6 +113,6 @@ class MLP(nn.Module):
     
     def evaluate(self, X, y):
         cm = confusion_matrix(y.cpu(), self.predict(X), labels=list(range(self.num_classes)))
-        print(f"Accuracy: {cm.trace() / cm.sum():.4f}")
+        print(f"test_accuracy: {cm.trace() / cm.sum():.4f}")
         return cm
 

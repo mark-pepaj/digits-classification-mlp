@@ -20,8 +20,8 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     hidden_neurons = [16]
     lr = 1e-3
-    num_epochs=100
-    batch_size=32
+    num_epochs=250
+    batch_size=64
     log_interval = 10
     loss_threshold = 1e-4
     num_classes = 10
@@ -54,8 +54,10 @@ def main():
     train_ds = TensorDataset(X_train, y_train)
     model = MLP(in_features=X_train.shape[1], out_features=num_classes, hidden_neurons=hidden_neurons).to(device)
 
-    history = model.fit(train_ds=train_ds, X_val=X_val, y_val=y_val, num_epochs=20, device=device)
+    history = model.fit(train_ds=train_ds, X_val=X_val, y_val=y_val, num_epochs=num_epochs, device=device)
+    torch.save(model.state_dict(), "trained_weights.pt")
     cm = model.evaluate(X_test, y_test)
+
 
     plot_history(history,     save_path="assets/training_graph.png")
     plot_confusion_matrix(cm, save_path="assets/confusion_matrix.png")
