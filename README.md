@@ -12,14 +12,31 @@ Below is a look at some samples from the dataset:
 </p>
 
 
-## Model Configuration
+## The Model
 The model is a basic multi-layer perceptron written as a class called MLP which can be found in model.py.
 It takes parameters: in_features which is the number of features per sample, out_features which is the number of output neurons and in this case the number of classes, and hidden_neurons (a python list where each element corresponds to a hidden layer and the number of elements is the number of hidden layers).
+
+## Training
+After testing various configurations for the model, the best results were achieved using the following setup:
+- Hidden layers:  1 
+- Hidden neurons: 16 
+- Batch size:     32
+- Learning rate:  1e-3
+- Loss threshold: 1e-4
+- Max Epochs:     100
+
+These hyper-parameters were not chosen arbitrarily but on the considerations that the data is fairly small and shouldn't require a large model or many iterations to learn it.
+
+(note about hardware: most of training was done using a cuda enabled GPU (RTX 3060) but I also did some training on a 2012 Thinkpad X230 with no issues)
+
 
 ## Results
 With a single hidden layer containing 16 neurons, the model achieves a best validation accuracy of 98.43% and a testing accuracy of 95.49%.
 
 The graph below shows the training/validation loss and accuracy during training.
+It is clear that even with a basic model, the dataset can be learned rather quickly and with a steady curve.
+To be fair, images here are only 8x8 pixels big and each digit is represented equally in the dataset.
+That is to say, that this is not a difficult dataset for the model to learn.
 <p align="center">
   <img src="assets/training_graph.png" alt="Training history" width="500">
 </p>
@@ -34,7 +51,8 @@ This makes sense since the digits 7 and 9 are fairly similar, especially when wr
 </p>
 
 
-
 ## Conclusions
 Handwritten digit classification is a problem from the early days of machine learning and aritificial intelligence and for that reason I think it can be a good place to start.
-This project helped me get a little more familiar with PyTorch and preparing datasets for training.
+While training the model to get a good classification accuracy isn't difficult, this project helped me get a little more familiar with PyTorch and preparing datasets for training.
+Moreover, it is useful to view graphs of the model's training history and confusion matrix after testing to understand where the model may have trouble learning, and what can be done to help it.
+For future work I'd like to experiment with more complicated architectures, such as the CNN, with larger datasets of images.
