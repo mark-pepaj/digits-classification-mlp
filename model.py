@@ -88,7 +88,7 @@ class MLP(nn.Module):
             if epoch % log_interval == 0 or epoch == num_epochs -1 or done:
                 msg = f"Epoch {epoch}: train_accuracy = {train_acc:.4f} | train_loss = {avg_loss:.4f}"
                 if X_val is not None and y_val is not None:
-                    msg += f" | val_accuracy = {val_acc:.4f}"
+                    msg += f" | val_accuracy = {val_acc:.4f} | val_loss = {val_loss:.4f}"
                 print(msg)
 
             if done:

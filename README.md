@@ -47,9 +47,13 @@ Below is a screenshot taken from the training log:
   <img src="assets/training_log.png" alt="training log" width="500">
 </p>
 
+The training log shows the training accuracy and loss, and validation accuracy and loss (if validation set is provided) for every epoch.
+When training finishes, the best validation accuracy is shown and the weights from that epoch are restored.
+Lastly, the model's testing accuracy is shown.
+
 
 ## Results
-With a single hidden layer containing 16 neurons, the model achieves a best validation accuracy of 98.33% and a testing accuracy of 95.38%.
+With a single hidden layer containing 16 neurons, the model achieved a best validation accuracy of 98.22% at epoch 120 and a testing accuracy of 95.83%.
 
 The graph below shows the training/validation loss and accuracy during training.
 It is clear that even with a basic model, the dataset can be learned rather quickly and with a steady curve.
