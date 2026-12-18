@@ -7,15 +7,6 @@ import matplotlib.pyplot as plt
 from model import MLP
 from plot import plot_history, plot_confusion_matrix
 
-# metadata 
-#print(optical_recognition_of_handwritten_digits.metadata) 
-# variable information 
-#print(optical_recognition_of_handwritten_digits.variables) 
-
-def show(digit):
-    Image.fromarray(((digit / 16) * 255).reshape(8, 8).astype(np.uint8)).show()
-
-
 def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     hidden_neurons = [16]
