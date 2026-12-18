@@ -42,6 +42,7 @@ def main():
     X_val, y_val = X_val.to(device), y_val.to(device)
     X_test = X_test.to(device)
 
+
     train_ds = TensorDataset(X_train, y_train)
     model = MLP(in_features=X_train.shape[1], out_features=num_classes, hidden_neurons=hidden_neurons).to(device)
 
@@ -49,9 +50,8 @@ def main():
     torch.save(model.state_dict(), "trained_weights.pt")
     cm = model.evaluate(X_test, y_test)
 
-
-    plot_history(history,     save_path="assets/training_graph.png")
-    plot_confusion_matrix(cm, save_path="assets/confusion_matrix.png")
+    plot_history(history    )#, save_path="assets/training_graph.png")
+    plot_confusion_matrix(cm)#, save_path="assets/confusion_matrix.png")
 
 
 if __name__ == "__main__":
