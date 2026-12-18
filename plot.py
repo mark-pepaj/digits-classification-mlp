@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
 
 
-def plot_history(history, save_path):
+def plot_history(history, save_path=None):
     fig, ax = plt.subplots(figsize=(8, 5))
 
     ax.plot(history["train_loss"], color="tab:blue", label="Train loss")
@@ -21,6 +21,8 @@ def plot_history(history, save_path):
     if save_path:
         print(f"training history saved to {save_path}")
         fig.savefig(save_path)
+    else:
+        plt.show()
 
 def plot_confusion_matrix(cm, save_path=None):
     fig, ax = plt.subplots(figsize=(8, 6))
@@ -31,3 +33,5 @@ def plot_confusion_matrix(cm, save_path=None):
     if save_path:
         print(f"confusion matrix saved to {save_path}")
         fig.savefig(save_path)
+    else:
+        plt.show()
