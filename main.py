@@ -57,9 +57,8 @@ def main():
     history = model.fit(train_ds=train_ds, X_val=X_val, y_val=y_val, num_epochs=20, device=device)
     cm = model.evaluate(X_test, y_test)
 
-    plot_history(history, save_path="training_history.png")
-    plot_confusion_matrix(cm, save_path="test_confusion_matrix.png")
-    #plt.show()
+    plot_history(history,     save_path="assets/training_graph.png")
+    plot_confusion_matrix(cm, save_path="assets/confusion_matrix.png")
 
 if __name__ == "__main__":
     main()
