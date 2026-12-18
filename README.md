@@ -8,7 +8,7 @@ Link to dataset page: https://archive.ics.uci.edu/dataset/80/optical+recognition
 
 Below is a look at some samples from the dataset:
 <p align="center">
-  <img src="assets/handwritten_zero.png" alt="handwritten zero" width="500">
+  <img src="assets/handwritten_zero.png" alt="handwritten zero" width="250">
 </p>
 
 
