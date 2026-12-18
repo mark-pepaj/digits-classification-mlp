@@ -3,14 +3,17 @@
 ## Quick Start
 Before I go into the details, below are instructions on how to train and test the model out yourself:
 1. Clone the repo
+- `git clone https://github.com/mark-pepaj/digits-classification-mlp.git`
+- `cd digits-classification-mlp`
 2. Create and activate a python virtual environment
-- `python -m venv .venv && source .venv/bin/activate`
+- `python -m venv .venv`
+- `source .venv/bin/activate`
 - `pip install -r requirements.txt`
 3. Train the model
 - `python train.py`
 4. Test the model and view the confusion matrix
 - `python test.py`
-5. You can change the hyperparemeters used for training in `train.py` such as hidden_neurons, batch_size, num_epochs, lr (learning rate), log_interval, etc.
+5. You can change the hyper-paremeters used for training in `train.py` such as hidden_neurons, batch_size, num_epochs, lr (learning rate), log_interval, etc.
 
 
 ## Dataset and Data Preparation
@@ -21,7 +24,7 @@ Link to dataset page: https://archive.ics.uci.edu/dataset/80/optical+recognition
 
 Below is a look at some samples from the dataset:
 <p align="center">
-  <img src="assets/handwritten_digits.png" alt="handwritten zero" width="500">
+  <img src="assets/handwritten_digits.png" alt="handwritten zero" width="600">
 </p>
 
 
@@ -40,11 +43,11 @@ After testing various configurations for the model, the best results were achiev
 
 These hyper-parameters were not chosen arbitrarily but on the considerations that the data is fairly small and shouldn't require a large model or many iterations to learn it.
 
-(note about hardware: most of training was done using a cuda enabled GPU (RTX 3060) but I also did some training on a 2012 Thinkpad X230 with no issues)
+(note about hardware: most of training was done using a CUDA enabled GPU (RTX 3060) but I also did some training on a 2012 Thinkpad X230 with no issues)
 
 Below is a screenshot taken from the training log:
 <p align="center">
-  <img src="assets/training_log.png" alt="training log" width="500">
+  <img src="assets/training_log.png" alt="training log" width="600">
 </p>
 
 The training log shows the training accuracy and loss, and validation accuracy and loss (if validation set is provided) for every epoch.
