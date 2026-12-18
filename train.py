@@ -27,6 +27,8 @@ def main():
     lr = 1e-3
     num_epochs=100
     batch_size=32
+    log_interval = 10
+    loss_threshold = 1e-4
     num_classes = 10
 
 
@@ -77,10 +79,10 @@ def main():
             loss.backward()
             optimizer.step()
 
-        if loss.item() <= 1e-4:
+        if loss.item() <= loss_threshold:
             break
         
-        if epoch % 25 == 0:
+        if epoch % log_interval == 0:
             with torch.no_grad():
                 preds = model(X_val)
                 preds = torch.argmax(preds, dim=1)
