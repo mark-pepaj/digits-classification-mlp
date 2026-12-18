@@ -6,6 +6,13 @@ The dataset is loaded using the ucimlrepo library in python, and then split into
 
 Link to dataset page: https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits
 
+Below is a look at some samples from the dataset:
+<p align="center">
+  <img src="assets/handwritten_zero.png" alt="handwritten zero" width="500">
+</p>
+
+
+
 ## Model Configuration
 The model is a basic multi-layer perceptron written as a class called MLP which can be found in model.py.
 It takes parameters: in_features which is the number of features per sample, out_features which is the number of output neurons and in this case the number of classes, and hidden_neurons (a python list where each element corresponds to a hidden layer and the number of elements is the number of hidden layers).
@@ -19,9 +26,14 @@ The graph below shows the training/validation loss and accuracy during training.
 </p>
 
 Below is the confusion matrix of the model's predictions on the test set.
+It's interesting to take a look at which images the model got confused on and how often it got confused.
+For example, class 7 was confused for class 9 on nine occasions.
+This makes sense since the digits 7 and 9 are fairly similar, especially when writen by hand.
+
 <p align="center">
   <img src="assets/confusion_matrix.png" alt="confusion_matrix" width="500">
 </p>
+
 
 
 ## Conclusions
